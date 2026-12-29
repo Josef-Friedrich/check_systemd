@@ -131,7 +131,8 @@ relevant for text output are:
 Deploying
 ---------
 
-Edit the version number in check_systemd.py (without ``v``). Use the
+Update the version number (without ``v``) in both ``pyproject.toml`` and
+``src/check_systemd/__init__.py``. The tests check that they match. Use the
 ``-s`` option to sign the tag (required for the Debian package).
 
 ::
