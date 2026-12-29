@@ -1817,6 +1817,8 @@ class Check:
             return int(self.results.most_significant_state)
         except ValueError:
             return 3
+
+
 # END EMBEDDED MPLUGIN
 # isort: on
 
