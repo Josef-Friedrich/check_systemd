@@ -104,7 +104,7 @@ except ImportError:
     is_dbus = False
 
 
-__version__: str = "5.0.1"
+__version__: str = "5.0.2"
 
 ActiveState = Literal[
     "active", "reloading", "inactive", "failed", "activating", "deactivating"
