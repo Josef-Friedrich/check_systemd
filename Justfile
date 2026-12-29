@@ -51,7 +51,7 @@ lint:
 	uv tool run ruff check  --fix --unsafe-fixes
 
 type_check:
-	uv tool run mypy check_systemd.py tests
+	uv run --with mypy mypy --ignore-missing-imports src/check_systemd tests
 
 copy_example_systemd_units:
 	sudo cp -r tests/unit-files/* /etc/systemd/system/
