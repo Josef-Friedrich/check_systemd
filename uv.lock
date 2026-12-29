@@ -1,33 +1,21 @@
 version = 1
 revision = 5
-requires-python = ">=3.9, <4"
-resolution-markers = [
-    "python_full_version >= '3.10'",
-    "python_full_version < '3.10'",
-]
+requires-python = ">=3.10, <4"
 
 [[package]]
 name = "check-systemd"
 version = "5.0.1"
 source = { editable = "." }
-dependencies = [
-    { name = "nagiosplugin" },
-]
 
 [package.dev-dependencies]
 dev = [
-    { name = "nagiosplugin-stubs" },
     { name = "pytest" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "nagiosplugin", specifier = ">=1.2,<2" }]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "nagiosplugin-stubs", specifier = ">=0.6.4,<0.7" },
-    { name = "pytest", specifier = ">=8,<9" },
-]
+dev = [{ name = "pytest", specifier = ">=8,<9" }]
 
 [[package]]
 name = "colorama"
@@ -52,47 +40,11 @@ wheels = [
 
 [[package]]
 name = "iniconfig"
-version = "2.1.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.10'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f2/97/ebf4da567aa6827c909642694d71c9fcf53e5b504f2d96afea02718862f3/iniconfig-2.1.0.tar.gz", hash = "sha256:3abbd2e30b36733fee78f9c7f7308f2d0050e88f0087fd25c2645f63c773e1c7", size = 4793, upload-time = "2025-03-19T20:09:59.721Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2c/e1/e6716421ea10d38022b952c159d5161ca1193197fb744506875fbb87ea7b/iniconfig-2.1.0-py3-none-any.whl", hash = "sha256:9deba5723312380e77435581c6bf4935c94cbfab9b1ed33ef8d238ea168eb760", size = 6050, upload-time = "2025-03-19T20:10:01.071Z" },
-]
-
-[[package]]
-name = "iniconfig"
 version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.10'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
-]
-
-[[package]]
-name = "nagiosplugin"
-version = "1.4.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/58/fe/eb76626df3542066cd1cc380c4b4a5aae84d0b853eda4b1dfd4147ebbc0e/nagiosplugin-1.4.0.tar.gz", hash = "sha256:23169b04a23c4ad4419ef9b7666d401f48df3247b3dfc3f874be2c14fd2db401", size = 44709, upload-time = "2025-05-20T02:59:36.315Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/6c/b3b8d021141e2792e70e3e2cab76773a0b7f7f1b0130e8921e6f684a4aa6/nagiosplugin-1.4.0-py3-none-any.whl", hash = "sha256:7b8911110debd96261f180496ab446eb4f6590a9e5683913b49ea124e6ce1cb0", size = 38306, upload-time = "2025-05-20T02:59:35.072Z" },
-]
-
-[[package]]
-name = "nagiosplugin-stubs"
-version = "0.6.4"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/07/4c/3e05ac23156c36efb2a3a7005386d103c36a59548fac9ba7b1c29ca6bf89/nagiosplugin_stubs-0.6.4.tar.gz", hash = "sha256:7b96187ca485b790c81234676652c3ec2065019bd3f28cfa127ea601f4b49b6f", size = 5329, upload-time = "2024-03-03T10:46:12.284Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/65/cb551bd8ec588c111421f96c84c6c5de2530025d87bb519781999e915ad8/nagiosplugin_stubs-0.6.4-py3-none-any.whl", hash = "sha256:938219e2697d55545dca441aec8987c8b733188ef6895c747300f8ff70518a7a", size = 9939, upload-time = "2024-03-03T10:46:10.653Z" },
 ]
 
 [[package]]
@@ -106,23 +58,8 @@ wheels = [
 
 [[package]]
 name = "pluggy"
-version = "1.6.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.10'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz", hash = "sha256:7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3", size = 69412, upload-time = "2025-05-15T12:30:07.975Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl", hash = "sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746", size = 20538, upload-time = "2025-05-15T12:30:06.134Z" },
-]
-
-[[package]]
-name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.10'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
@@ -144,11 +81,9 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
-    { name = "iniconfig", version = "2.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "iniconfig", version = "2.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "iniconfig" },
     { name = "packaging" },
-    { name = "pluggy", version = "1.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "pluggy", version = "1.7.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "pluggy" },
     { name = "pygments" },
     { name = "tomli", marker = "python_full_version < '3.11'" },
 ]
