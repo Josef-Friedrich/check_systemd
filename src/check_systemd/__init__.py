@@ -511,7 +511,7 @@ class Source:
                 try:
                     if re.match(regex, unit_name):
                         return True
-                except Exception:
+                except re.error:
                     raise CheckSystemdRegexpError(
                         f"Invalid regular expression: '{regex}'"
                     )
@@ -1128,15 +1128,17 @@ class GiSource(CliSource):
 
         @property
         def _bus_type(self) -> BusType:
-            if not BusType is not None:
-                raise Exception("The package PyGObject (gi) is not available.")
+            if not is_dbus:
+                raise CheckSystemdError("The package PyGObject (gi) is not available.")
             return BusType.SESSION if self._user else BusType.SYSTEM
 
         @property
         def _proxy(self) -> DBusProxy:
             if self.__proxy is None:
-                if DBusProxy is None or DBusProxyFlags is None:
-                    raise Exception("The package PyGObject (gi) is not available.")
+                if not is_dbus:
+                    raise CheckSystemdError(
+                        "The package PyGObject (gi) is not available."
+                    )
                 self.__proxy = DBusProxy.new_for_bus_sync(
                     self._bus_type,
                     DBusProxyFlags.NONE,
