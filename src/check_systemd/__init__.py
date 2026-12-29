@@ -1236,12 +1236,18 @@ class GiSource(CliSource):
 
         @property
         def last(self) -> int:
-            """Timestamp in microseconds"""
-            return self._timer_proxy.get("LastTriggerUSecMonotonic")
+            """Microseconds since the epoch"""
+            return self._timer_proxy.get("LastTriggerUSec")
 
         @property
-        def next(self) -> int:
-            """Timestamp in microseconds"""
+        def next_realtime(self) -> int:
+            """Microseconds since the epoch, set by ``OnCalendar=``"""
+            return self._timer_proxy.get("NextElapseUSecRealtime")
+
+        @property
+        def next_monotonic(self) -> int:
+            """Microseconds on the monotonic clock, set for example by
+            ``OnUnitActiveSec=``"""
             return self._timer_proxy.get("NextElapseUSecMonotonic")
 
     __system_manager: ManagerProxy | None = None
@@ -1303,6 +1309,14 @@ class GiSource(CliSource):
 
     @property
     def _all_timers(self) -> list[Source.Timer]:
+        """``next`` and ``last`` are the seconds until the next run and the
+        seconds since the last run, like in ``CliSource``."""
+
+        def is_set(usec: int) -> bool:
+            # systemd uses 0 or the maximum of an unsigned 64-bit integer for a
+            # timestamp that is not set.
+            return 0 < usec < 2**64 - 1
+
         timers: list[Source.Timer] = []
         for (
             name,
@@ -1321,17 +1335,25 @@ class GiSource(CliSource):
                     object_path=unit_object_path, user=self._user
                 )
 
-                def _to_timestamp(usec: int, timer=timer) -> int | None:
-                    result: int | None = None
-                    if timer.last > 0:
-                        result = self._usec_to_sec(usec)
-                    return result
+                next_realtime = timer.next_realtime
+                next_monotonic = timer.next_monotonic
+                last = timer.last
+                now = int(time.time() * 1_000_000)
+                now_monotonic = int(time.monotonic() * 1_000_000)
+
+                # A timer can have a realtime and a monotonic next run. The
+                # earlier one counts.
+                next_runs: list[int] = []
+                if is_set(next_realtime):
+                    next_runs.append(next_realtime - now)
+                if is_set(next_monotonic):
+                    next_runs.append(next_monotonic - now_monotonic)
 
                 timers.append(
                     Source.Timer(
                         name=name,
-                        next=_to_timestamp(timer.next),
-                        last=_to_timestamp(timer.last),
+                        next=self._usec_to_sec(min(next_runs)) if next_runs else None,
+                        last=self._usec_to_sec(now - last) if is_set(last) else None,
                     )
                 )
         return timers
