@@ -20,6 +20,21 @@ def test_collect_properties() -> None:
     assert unit.load_state == "loaded"
 
 
+def test_collect_user_timers() -> None:
+    with patch("check_systemd.subprocess.Popen") as Popen:
+        Popen.return_value = MPopen(stdout="[]\n")
+        source = CliSource()
+        source.set_user(True)
+        assert source.timers.count == 0
+    assert Popen.call_args.args[0] == [
+        "systemctl",
+        "list-timers",
+        "--all",
+        "--output=json",
+        "--user",
+    ]
+
+
 def read_timers(stdout: str, now: float) -> dict[str, Timer]:
     """Read the timers from the output of ``systemctl list-timers`` at the
     time ``now``.

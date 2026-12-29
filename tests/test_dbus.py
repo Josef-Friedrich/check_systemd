@@ -15,3 +15,10 @@ class TestDbus:
             patch("sys.argv", ["check_systemd.py", "--dbus"]),
         ):
             check_systemd.main()  # type: ignore
+
+    def test_timer_proxy_uses_selected_bus(self) -> None:
+        proxy = check_systemd.GiSource.TimerProxy(
+            object_path="/org/freedesktop/systemd1/unit/test_2etimer",
+            user=True,
+        )
+        assert proxy._user

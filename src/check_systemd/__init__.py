@@ -1029,9 +1029,10 @@ class CliSource(Source):
     @property
     def _all_timers(self) -> list[Source.Timer]:
         """https://github.com/systemd/systemd/blob/e0270bab43a4c37028ee32ae853037df22999767/src/systemctl/systemctl-list-units.c#L641-L689"""
-        stdout = CliSource.__execute_cli(
-            ["systemctl", "list-timers", "--all", "--output=json"]
-        )
+        command = ["systemctl", "list-timers", "--all", "--output=json"]
+        if self._user:
+            command += ["--user"]
+        stdout = CliSource.__execute_cli(command)
         if stdout and stdout.startswith("["):
             return CliSource.__read_timers_json(stdout)
 
@@ -1285,7 +1286,7 @@ class GiSource(CliSource):
     @property
     def startup_time(self) -> float | None:
         """`src/analyze/analyze-time-data.c <https://github.com/systemd/systemd/blob/1f901c24530fb9b111126381a6ea101af8040e65/src/analyze/analyze-time-data.c#L141-L197>`"""
-        unit = GiSource.UnitProxy(self.manager.default_target)
+        unit = GiSource.UnitProxy(self.manager.default_target, user=self._user)
         # ... ActiveEnterTimestamp,
         # ActiveEnterTimestampMonotonic ... contain
         # CLOCK_REALTIME and CLOCK_MONOTONIC 64-bit microsecond timestamps of
@@ -1316,7 +1317,9 @@ class GiSource(CliSource):
             _,
         ) in self.manager.units:
             if name.endswith(".timer"):
-                timer = GiSource.TimerProxy(object_path=unit_object_path)
+                timer = GiSource.TimerProxy(
+                    object_path=unit_object_path, user=self._user
+                )
 
                 def _to_timestamp(usec: int, timer=timer) -> int | None:
                     result: int | None = None
