@@ -5,9 +5,23 @@ from __future__ import annotations
 from unittest.mock import patch
 
 from check_systemd import CliSource, Source
-from tests.helper import MPopen, freeze_time, get_mocks_for_popen
+from tests.helper import MPopen, execute_main, freeze_time, get_mocks_for_popen
 
 Timer = Source.Timer
+
+
+def test_command_error_reports_unknown() -> None:
+    result = execute_main(
+        ["--no-performance-data"],
+        popen=(MPopen(returncode=1, stderr="simulated error"),),
+    )
+    result.assert_unknown()
+    assert result.first_line is not None
+    assert result.first_line.startswith("SYSTEMD UNKNOWN:")
+    assert result.first_line.endswith(
+        "The command exits with a none-zero return code (1)"
+    )
+    assert "Traceback" not in result.output
 
 
 def test_collect_properties() -> None:

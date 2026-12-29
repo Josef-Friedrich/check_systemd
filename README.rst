@@ -18,9 +18,10 @@ check_systemd
 `systemd <https://systemd.io>`__. This Python script will report a
 degraded system to your monitoring solution. It can also be used to
 monitor individual systemd services (with the ``-u, --unit`` parameter)
-and timers units (with the ``-t, --dead-timers`` parameter). The only
-dependency the plugin needs is the Python library
-`nagiosplugin <https://nagiosplugin.readthedocs.io/en/stable>`__.
+and timers units (with the ``-t, --dead-timers`` parameter). The plugin
+requires Python 3.10 or later and no external Python runtime packages.
+The optional D-Bus backend uses the Python ``gi`` bindings; otherwise the
+CLI backend uses systemd command-line tools.
 
 Installation
 ------------
@@ -28,6 +29,17 @@ Installation
 ::
 
    pip install check_systemd
+
+Updating embedded mplugin
+-------------------------
+
+The required code from `mplugin <https://github.com/Josef-Friedrich/mplugin>`__
+is embedded in the main module. To update it from the current main branch, run
+``python3 scripts/update_mplugin.py``. To use a specific branch, tag or commit,
+pass ``--ref REVISION``. The script records the resolved commit, extracts
+required definitions and their dependencies, and replaces only the marked
+section. It reports unsupported upstream changes rather than silently
+producing incomplete code. Review the changes and run the tests after updating.
 
 Packages
 --------
